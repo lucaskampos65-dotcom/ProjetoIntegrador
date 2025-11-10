@@ -1,0 +1,21 @@
+node_modules/
+dist/
+build/
+*.log
+
+# Ambiente / segurança
+.env
+.env.*
+backend/.env
+
+# Temporários
+*.zip
+*.patch
+*.part
+tmp*
+*.tmp
+
+# SO / Editor
+.DS_Store
+Thumbs.db
+.vscode/

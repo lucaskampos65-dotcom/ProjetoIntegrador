@@ -1,0 +1,178 @@
+/* Layout padrão (desktop e tablets maiores) */
+.dashboard-layout {
+  display: flex;
+}
+
+.dashboard-content {
+  padding: 20px;
+  flex: 1;
+  background-color: #ffffff; /* fundo branco solicitado */
+  color: #212529; /* texto escuro para contraste */
+  min-height: 100vh;
+}
+
+/* Cards */
+.summary-cards {
+  /* Deixe o Bootstrap controlar o grid via .row/.col */
+  margin-bottom: 30px;
+}
+
+/* Não force expansão dos cards dentro da faixa de resumo */
+.summary-cards .card {
+  flex: initial;
+}
+
+.dashboard-content .card {
+  flex: 1;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #ffffff; /* cartões padrão brancos */
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 18px;
+  min-width: 150px; /* garante legibilidade em telas pequenas */
+  color: #212529;
+}
+
+.summary-cards .card span {
+  font-weight: bold;
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+/* Gráficos */
+.graficos-container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.grafico-linha,
+.grafico-barras {
+  flex: 1;
+  min-width: 300px;
+  padding: 20px;
+  background-color: #ffffff; /* gráficos com fundo branco */
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  height: clamp(260px, 40vh, 460px);
+  display: flex;
+  flex-direction: column;
+  color: #212529;
+}
+
+/* Área do gráfico se expande para ocupar a altura disponível */
+.chart-area {
+  flex: 1;
+  min-height: 200px;
+}
+.chart-area canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ============================= */
+/* 📱 Ajustes para telas pequenas */
+/* Galaxy Pocket (320px) e similares */
+@media (max-width: 480px) {
+  .summary-cards {
+    flex-direction: column;
+  }
+
+  .dashboard-content .card {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .summary-cards .card span {
+    font-size: 18px;
+  }
+
+  .graficos-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .grafico-linha,
+  .grafico-barras {
+    min-width: 100%;
+    padding: 15px;
+    height: clamp(220px, 45vh, 380px);
+  }
+}
+
+/* ============================= */
+/* Ajustes ultra mínimos (até 320px) */
+@media (max-width: 320px) {
+  .dashboard-content .card {
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  .summary-cards .card span {
+    font-size: 16px;
+  }
+
+  .grafico-linha,
+  .grafico-barras {
+    padding: 10px;
+  }
+}
+
+/* ---- Overrides e melhorias visuais ---- */
+.dashboard-content {
+  background-color: #f7fafc; /* destaca cards sobre leve cinza-azulado */
+}
+
+/* Header grande + subtítulo */
+.dashboard-content > .d-flex.align-items-center.justify-content-between.mb-2 h2,
+.dash-title {
+  font-size: 2rem !important;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+.dashboard-content > .d-flex.align-items-center.justify-content-between.mb-2 small,
+.dash-subtitle {
+  display: block;
+  margin-top: 4px;
+  color: #6c757d;
+}
+
+/* Pills de navegação */
+.pill-group { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eef6ff;
+  color: #0d6efd;
+  border: 1px solid #cfe5ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+.pill:hover { background: #e1f0ff; text-decoration: none; }
+
+/* Estilo pastel nos cards de resumo */
+.summary-cards .bg-primary { background: #eef6ff !important; color: #0d6efd !important; border-left: 6px solid #0d6efd; }
+.summary-cards .bg-danger { background: #fdecec !important; color: #dc3545 !important; border-left: 6px solid #dc3545; }
+.summary-cards .bg-warning { background: #fff7e6 !important; color: #b58100 !important; border-left: 6px solid #ffc107; }
+.summary-cards .bg-success { background: #eaf8ef !important; color: #198754 !important; border-left: 6px solid #198754; }
+
+/* Tamanho harmonizado dos controles pequenos (grupo de datas no rodapé) */
+.export-controls .input-group-text,
+.export-controls .form-control,
+.export-controls .form-control[type="date"] {
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.2;
+  padding: .25rem .5rem;
+}
+.export-controls .input-group-text { font-weight: 500; }
+.export-controls .form-control[type="date"] {
+  min-width: 140px;
+  padding-right: 1.75rem; /* espaço pro ícone do calendário */
+  height: calc(1.5em + .5rem + 2px);
+}
